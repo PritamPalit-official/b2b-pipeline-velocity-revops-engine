@@ -1,0 +1,40 @@
+name: RevOps Engine CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run RevOps pipeline
+        run: python -m revopskit.pipeline
+
+      - name: Run unit tests
+        run: pytest -v
+
+      - name: Verify generated artifacts
+        run: |
+          test -f excel/Weekly_RevOps_Pipeline_Pack.xlsx
+          test -f assets/readout_snapshot.json
+          test -f images/01_pipeline_velocity_by_region_tier.png
+          test -f images/02_stage_leakage_funnel.png
+          test -f images/03_forecast_coverage_vs_quota.png
+          test -f images/04_aging_stalled_deals_heatmap.png
