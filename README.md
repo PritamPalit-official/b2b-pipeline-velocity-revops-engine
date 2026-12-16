@@ -5,6 +5,8 @@
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![Streamlit](https://img.shields.io/badge/App-Streamlit-FF4B4B)
 
+**Live Streamlit App:** [https://pritampalit-official-b2b-pipeline-velocity-revops-en-app-s5glf7.streamlit.app/](https://pritampalit-official-b2b-pipeline-velocity-revops-en-app-s5glf7.streamlit.app/)
+
 An analytical **Revenue Operations (RevOps)** and commercial BI engine modeled on the **Maven Analytics CRM Sales Opportunities** schema (`8,800` B2B opportunities). The system decomposes quarterly sales velocity, flags open `Engaging` deals stalled beyond the **75th-percentile cycle benchmark (`>45` days)**, computes rep-level **Forecast Coverage Ratios (`Open Pipeline / Remaining Quota`)**, and compiles an automated multi-tab executive Excel workbook (`excel/Weekly_RevOps_Pipeline_Pack.xlsx`) alongside an interactive **Streamlit** dashboard.
 
 > **Dataset Provenance:** Auto-loads Maven CRM CSVs (`sales_pipeline.csv`, `sales_teams.csv`, `products.csv`) from `data/raw/` when present; otherwise `revopskit/data_loader.py` deterministically simulates `8,800` B2B deals (`seed=42`, `as_of_date = 2024-12-31`).
